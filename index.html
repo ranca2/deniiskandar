@@ -408,6 +408,29 @@
             });
         });
     </script>
+    <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA4IEwVryEOFZClkF6mBVGNKLp7un2Ljt8",
+    authDomain: "deniiskandar25.firebaseapp.com",
+    projectId: "deniiskandar25",
+    storageBucket: "deniiskandar25.firebasestorage.app",
+    messagingSenderId: "396024798656",
+    appId: "1:396024798656:web:58b821bddf2b3c1a90fc25",
+    measurementId: "G-Z285KZQV32"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 
 </html>
