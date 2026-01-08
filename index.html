@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deni Iskandar | Professional Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            background-image: radial-gradient(#222 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 15vw, 12rem);
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+        }
+
+        /* Abstract Wave Animation */
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #1a1a1a);
+            border-radius: 40%;
+            animation: drift 15s infinite linear;
+        }
+
+        @keyframes drift {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: #fff;
+            transition: width .3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: -1;
+        }
+
+        .project-card img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #1a1a1a;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Map styling */
+        .map-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            filter: grayscale(100%) invert(90%) contrast(100%);
+        }
+
+        /* Glassmorphism Navigation Background */
+        .nav-scrolled {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+        }
+
+        /* Ad Button Style */
+        .ad-button {
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .ad-button:hover {
+            background: #ffd700;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body class="bg-grid">
+
+    <!-- Navigation -->
+    <nav id="main-nav"
+        class="fixed top-0 w-full z-50 px-6 py-8 flex justify-between items-center transition-all duration-500">
+        <div class="text-xl font-black tracking-tighter uppercase mix-blend-difference">DENI ISKANDAR</div>
+        <div class="space-x-8 text-sm font-medium hidden md:flex mix-blend-difference">
+            <a href="#hero" class="nav-link">HOME</a>
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#portfolio" class="nav-link">PROJECTS</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+        </div>
+        <!-- Mobile Menu Icon (Visual Only) -->
+        <div class="md:hidden text-white mix-blend-difference">
+            <i class="fa-solid fa-bars-staggered text-xl"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex flex-col justify-center items-center px-6 overflow-hidden">
+        <div class="z-10 text-center">
+            <p class="text-xs tracking-[0.5em] mb-4 text-gray-400 uppercase font-light">Personal Portfolio & Creative
+                Showcase</p>
+            <h1 class="hero-title font-black text-white select-none">PORTFOLIO</h1>
+            <div class="mt-8">
+                <h2 class="text-2xl md:text-4xl font-light tracking-wide">DENI ISKANDAR</h2>
+                <div class="h-[1px] w-20 bg-white mx-auto my-6 opacity-50"></div>
+            </div>
+            <!-- Adsterra Direct Link Button -->
+            <div class="mt-10 reveal">
+                <a href="https://www.effectivegatecpm.com/wew72tdbek?key=b53bed3f68911a756e98885c16da9811"
+                    target="_blank" rel="nofollow"
+                    class="ad-button px-10 py-4 rounded-full text-xs font-bold tracking-[0.3em] uppercase">
+                    Support My Work
+                </a>
+            </div>
+        </div>
+
+        <!-- Wave Effect -->
+        <div class="wave-container">
+            <div class="wave" style="left: -50%; top: 50%; animation-duration: 20s; opacity: 0.3;"></div>
+            <div class="wave" style="left: -40%; top: 60%; animation-duration: 25s; opacity: 0.2;"></div>
+        </div>
+
+        <a href="#about" class="absolute bottom-10 animate-bounce text-gray-500">
+            <i class="fa-solid fa-arrow-down text-xl"></i>
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-layout grid-cols-1 md:grid-cols-12 gap-12 items-center reveal">
+            <div class="md:col-span-5 flex justify-center md:justify-start">
+                <div class="profile-img-container">
+                    <img src="https://scontent-cgk2-1.xx.fbcdn.net/v/t1.6435-9/153643032_3714853311964012_291506732570964034_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3EimV2CfLlcQ7kNvwGwS3Hd&_nc_oc=Adms06hqbyDRHceVkkjBPsU5yAeRkXqj2gp-XlLBsyMFrpF-bIU_WivG3dDfZ3kOGJc&_nc_zt=23&_nc_ht=scontent-cgk2-1.xx&_nc_gid=ry75HEATjx1zDU2a2UFDlA&oh=00_Afohx9sKa72A2x4_woOTFXveOp_iOwjJxwgXyhN4_FKJ6A&oe=69870E7D"
+                        alt="Deni Iskandar Profile"
+                        class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                </div>
+            </div>
+            <div class="md:col-span-7">
+                <h2 class="text-4xl font-black mb-6 tracking-tighter uppercase italic text-white">PEMALAS.</h2>
+                <p class="text-xl md:text-2xl leading-relaxed font-light text-gray-300">
+                    Banyak orang menyebut saya <span class="text-white font-medium">Pemalas</span>, tapi saya lebih suka
+                    menyebutnya "efisiensi ekstrem". Karena rasa malas itulah, saya selalu mencari cara tercepat,
+                    tercerdas, dan paling otomatis untuk menyelesaikan pekerjaan berkualitas tinggi tanpa membuang
+                    energi sia-sia.
+                </p>
+                <p class="mt-6 text-gray-500 leading-loose">
+                    Saya percaya bahwa inovasi besar lahir dari keinginan untuk membuat hidup lebih mudah. Sebagai Deni
+                    Iskandar, saya menggunakan kecenderungan ini untuk membangun sistem digital yang bekerja keras,
+                    sehingga manusia tidak perlu melakukannya.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-32 px-6 bg-white text-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <h2 class="text-6xl md:text-8xl font-black tracking-tighter uppercase">Kegiatan<br>Saya</h2>
+                <p class="text-gray-500 mb-4 max-w-xs font-medium">Koleksi aktivitas dan proyek yang dikembangkan dengan
+                    fokus pada hasil maksimal melalui cara yang paling efisien.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Project 1 (Linked to Adsterra) -->
+                <a href="https://www.effectivegatecpm.com/wew72tdbek?key=b53bed3f68911a756e98885c16da9811"
+                    target="_blank" rel="nofollow" class="group cursor-pointer reveal project-card block">
+                    <div class="overflow-hidden bg-black aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&auto=format&fit=crop"
+                            alt="Sistem Otomasi" class="w-full h-full object-cover opacity-80 group-hover:opacity-100"
+                            onerror="this.src='https://via.placeholder.com/800x600/1a1a1a/ffffff?text=RELAXING+SYSTEM'">
+                        <div
+                            class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all flex items-center justify-center">
+                            <span class="text-white/20 text-7xl font-black italic select-none">AUTO</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">The Automation Core</h3>
+                    <p class="text-gray-500 uppercase text-xs tracking-widest">Sistem bekerja saat saya tidur • Otomasi
+                        Total</p>
+                </a>
+
+                <!-- Project 2 (Linked to Adsterra) -->
+                <a href="https://www.effectivegatecpm.com/wew72tdbek?key=b53bed3f68911a756e98885c16da9811"
+                    target="_blank" rel="nofollow" class="group cursor-pointer reveal project-card block"
+                    style="transition-delay: 100ms;">
+                    <div class="overflow-hidden bg-black aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&auto=format&fit=crop"
+                            alt="Efisiensi UI" class="w-full h-full object-cover opacity-80 group-hover:opacity-100"
+                            onerror="this.src='https://via.placeholder.com/800x600/1a1a1a/ffffff?text=ONE+CLICK+LIFE'">
+                        <div
+                            class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all flex items-center justify-center">
+                            <span class="text-white/20 text-7xl font-black italic select-none">FAST</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">One-Click Interface</h3>
+                    <p class="text-gray-500 uppercase text-xs tracking-widest">Cukup satu klik sambil bersantai •
+                        Efisiensi UI</p>
+                </a>
+
+                <!-- Project 3 (Linked to Adsterra) -->
+                <a href="https://www.effectivegatecpm.com/wew72tdbek?key=b53bed3f68911a756e98885c16da9811"
+                    target="_blank" rel="nofollow" class="group cursor-pointer reveal project-card block"
+                    style="transition-delay: 200ms;">
+                    <div class="overflow-hidden bg-black aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=800&auto=format&fit=crop"
+                            alt="Kode Ringkas" class="w-full h-full object-cover opacity-80 group-hover:opacity-100"
+                            onerror="this.src='https://via.placeholder.com/800x600/1a1a1a/ffffff?text=LEAN+CODE'">
+                        <div
+                            class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all flex items-center justify-center">
+                            <span class="text-white/20 text-7xl font-black italic select-none">LEAN</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Minimalist Framework</h3>
+                    <p class="text-gray-500 uppercase text-xs tracking-widest">Tanpa ribet, tanpa lelah • Kode Paling
+                        Ringkas</p>
+                </a>
+
+                <!-- Project 4 (Linked to Adsterra) -->
+                <a href="https://www.effectivegatecpm.com/wew72tdbek?key=b53bed3f68911a756e98885c16da9811"
+                    target="_blank" rel="nofollow" class="group cursor-pointer reveal project-card block"
+                    style="transition-delay: 300ms;">
+                    <div class="overflow-hidden bg-black aspect-[4/3] mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1540492649367-c8565a571e4b?w=800&auto=format&fit=crop"
+                            alt="Passive Income" class="w-full h-full object-cover opacity-80 group-hover:opacity-100"
+                            onerror="this.src='https://via.placeholder.com/800x600/1a1a1a/ffffff?text=SMART+BRAND'">
+                        <div
+                            class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all flex items-center justify-center">
+                            <span class="text-white/20 text-7xl font-black italic select-none">EARN</span>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Self-Sustaining Brand</h3>
+                    <p class="text-gray-500 uppercase text-xs tracking-widest">Biarkan brand mencari uang sendiri •
+                        Passive Income</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 max-w-4xl mx-auto text-center reveal">
+        <h2 class="text-4xl md:text-6xl font-bold mb-8 uppercase tracking-tighter">Lokasi & Kontak</h2>
+        <p class="text-gray-400 text-lg mb-12">Malas mengetik? Klik saja salah satu ikon di bawah ini untuk terhubung.
+        </p>
+
+        <!-- Google Maps Embed -->
+        <div class="mb-12 shadow-2xl">
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4005.617373854514!2d108.10380681063619!3d-7.100451269586289!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zN8KwMDYnMDEuNiJTIDEwOMKwMDYnMjMuMCJF!5e1!3m2!1sid!2sid!4v1767876877142!5m2!1sid!2sid"
+                    style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+            <a href="https://wa.me/6285117222592" target="_blank"
+                class="p-6 md:p-8 border border-white/10 hover:bg-white hover:text-black transition-all group flex flex-col items-center">
+                <i
+                    class="fa-brands fa-whatsapp text-2xl md:text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <span class="text-[10px] md:text-xs font-bold tracking-widest uppercase">WhatsApp</span>
+            </a>
+            <a href="mailto:diskandar030@gmail.com"
+                class="p-6 md:p-8 border border-white/10 hover:bg-white hover:text-black transition-all group flex flex-col items-center">
+                <i
+                    class="fa-solid fa-envelope text-2xl md:text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <span class="text-[10px] md:text-xs font-bold tracking-widest uppercase">Email</span>
+            </a>
+            <a href="https://www.facebook.com/deni.iskandar.752478" target="_blank"
+                class="p-6 md:p-8 border border-white/10 hover:bg-white hover:text-black transition-all group flex flex-col items-center">
+                <i
+                    class="fa-brands fa-facebook-f text-2xl md:text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <span class="text-[10px] md:text-xs font-bold tracking-widest uppercase">Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/deni.iskandar2/" target="_blank"
+                class="p-6 md:p-8 border border-white/10 hover:bg-white hover:text-black transition-all group flex flex-col items-center">
+                <i
+                    class="fa-brands fa-instagram text-2xl md:text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <span class="text-[10px] md:text-xs font-bold tracking-widest uppercase">Instagram</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5 text-center text-xs text-gray-600 tracking-widest">
+        &copy; 2026 DENI ISKANDAR. EFISIENSI ADALAH KUNCI.
+    </footer>
+
+    <script>
+        // Reveal animation on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        // Navigation scroll effect
+        function handleNavScroll() {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        }
+
+        window.addEventListener("scroll", () => {
+            reveal();
+            handleNavScroll();
+        });
+
+        // Initialize on load
+        reveal();
+        handleNavScroll();
+
+        // Wave mouse interaction
+        document.addEventListener('mousemove', (e) => {
+            const waves = document.querySelectorAll('.wave');
+            const mouseX = e.clientX / window.innerWidth;
+            waves.forEach((wave, index) => {
+                const shift = (index + 1) * 20;
+                wave.style.transform = `translateX(${mouseX * shift}px) rotate(${mouseX * 5}deg)`;
+            });
+        });
+    </script>
+</body>
+
+</html>
